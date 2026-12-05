@@ -1,5 +1,12 @@
 package cart.service.CartServiceApp.OrderService.Entity;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Order_Address_Snapshot {
 
     private Long addressId;

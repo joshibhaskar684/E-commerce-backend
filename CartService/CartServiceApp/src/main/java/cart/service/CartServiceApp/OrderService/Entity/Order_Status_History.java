@@ -1,7 +1,14 @@
 package cart.service.CartServiceApp.OrderService.Entity;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.Instant;
 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Order_Status_History {
 
     private String id;
