@@ -39,6 +39,8 @@ public class SecurityConfiguration {
                                 "/swagger-ui/**",
                                 "/oauth2/**",
                                 "/cart/**",
+                                "/ws/**",
+                                "/payment/webhook/**",
                                 "/error",
                                 "/auth/**"
                         ).permitAll()
