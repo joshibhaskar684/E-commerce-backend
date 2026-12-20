@@ -69,7 +69,7 @@
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-messaging</artifactId>
-			<version>6.1.6</version> <!-- must match Spring version -->
+<!--			<version>6.1.6</version> &lt;!&ndash; must match Spring version &ndash;&gt;-->
 		</dependency>
 
 
