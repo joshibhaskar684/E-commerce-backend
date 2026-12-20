@@ -24,6 +24,10 @@ public class CorsGlobalConfig {
                         .uri("lb://CART-SERVICE"))// Eureka + load-balanced
                 .route("cart-service", r -> r.path("/cart/**")
                         .uri("lb://CART-SERVICE"))// Eureka + load-balanced
+                .route("order-service", r -> r.path("/order/**")
+                        .uri("lb://CART-SERVICE"))// Eureka + load-balanced
+                .route("payment-service", r -> r.path("/payment/**")
+                        .uri("lb://CART-SERVICE"))// Eureka + load-balanced
 
                 .route("products-service", r -> r.path("/products/**")
                         .uri("lb://PRODUCTS-SERVICE"))// Eureka + load-balanced
