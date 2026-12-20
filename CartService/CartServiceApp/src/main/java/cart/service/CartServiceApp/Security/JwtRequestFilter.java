@@ -64,11 +64,12 @@ public class JwtRequestFilter extends OncePerRequestFilter {
             try {
                 Long userId = jwtUtil.extractUserId(token);
                 List<String> roles = jwtUtil.extractRoles(token);
+                Long sellerId = jwtUtil.extractSellerId(token);
 
                 if (!jwtUtil.isTokenExpired(token)) {
 
                     UserPrincipal principal =
-                            new UserPrincipal(userId, username, roles);
+                            new UserPrincipal(userId, username, roles, sellerId);
 
                     UsernamePasswordAuthenticationToken auth =
                             new UsernamePasswordAuthenticationToken(

@@ -24,6 +24,7 @@ public class OrderServiceImpl implements OrderService {
 
     private final OrdersRepository ordersRepository;
     private final OrderMapper orderMapper;
+    private final OrderItemSellerResolver sellerResolver;
 
     @Override
     public OrderResponseDTO createOrder(Long userId, CreateOrderRequestDTO request) {
@@ -32,6 +33,8 @@ public class OrderServiceImpl implements OrderService {
         }
 
         Orders order = orderMapper.toOrderEntity(request);
+        // Seller and shop come from the catalogue, not the request, so orders reach the right seller
+        sellerResolver.assignSellers(order.getItems());
         Long effectiveUserId = userId != null ? userId : request.getUserId();
         order.setUserId(effectiveUserId);
         order.setOrderNumber(generateUniqueOrderNumber());

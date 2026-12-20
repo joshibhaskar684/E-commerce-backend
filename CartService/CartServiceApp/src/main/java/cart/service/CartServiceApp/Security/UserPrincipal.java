@@ -13,15 +13,26 @@ public class UserPrincipal implements UserDetails {
     private final Long userId;
     private final String username;
     private final List<String> roles;
+    // Present only in seller tokens (see AuthService JwtUtil.generateSellerToken)
+    private final Long sellerId;
 
     public UserPrincipal(Long userId, String username, List<String> roles) {
+        this(userId, username, roles, null);
+    }
+
+    public UserPrincipal(Long userId, String username, List<String> roles, Long sellerId) {
         this.userId = userId;
         this.username = username;
         this.roles = roles;
+        this.sellerId = sellerId;
     }
 
     public Long getUserId() {
         return userId;
+    }
+
+    public Long getSellerId() {
+        return sellerId;
     }
 
     @Override

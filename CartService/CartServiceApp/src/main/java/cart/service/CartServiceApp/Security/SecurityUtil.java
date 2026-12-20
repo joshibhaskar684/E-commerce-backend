@@ -20,4 +20,13 @@ public class SecurityUtil {
 
         return principal.getUsername();
     }
+
+    public static Long getCurrentSellerId() {
+        UserPrincipal principal = (UserPrincipal)
+                SecurityContextHolder.getContext()
+                        .getAuthentication()
+                        .getPrincipal();
+
+        return principal.getSellerId();
+    }
 }
